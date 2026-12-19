@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzería La Revancha · Alsina 676, Avellaneda</title>
+<meta name="description" content="Pizzería de barrio en Alsina 676, Avellaneda. Abierto al mediodía y a la noche. Pedí por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#11291f;--verde2:#1b3d2e;--tomate:#d6372b;--muza:#f3c84b;--papel:#f7f5ef;--tinta:#1c1a17;--gris:#6b675e;--linea:#e3ded1;
+--slab:'Alfa Slab One',Georgia,serif;--sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.55;padding-bottom:76px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--muza);outline-offset:2px}
+.wrap{width:min(1080px,92%);margin:auto}
+.mantel{height:18px;background:
+ conic-gradient(var(--tomate) 25%,#fff 0 50%,var(--tomate) 0 75%,#fff 0) 0 0/36px 36px}
+/* hero */
+.hero{background:var(--verde);color:#fff;padding:56px 0 64px}
+.hero h1{font-family:var(--slab);font-weight:400;font-size:clamp(2.6rem,10vw,5.6rem);line-height:.98;letter-spacing:.5px}
+.hero h1 span{display:block;color:var(--muza)}
+.hero p{max-width:34em;margin:20px 0 28px;font-size:1.1rem;color:#dfe8e1}
+.donde{display:inline-block;background:var(--verde2);border:1px solid #3a5e4c;border-radius:999px;padding:6px 14px;font-size:.95rem;margin-bottom:22px}
+.estado{display:inline-flex;gap:8px;align-items:center;margin-left:8px;font-size:.95rem}
+.estado i{width:10px;height:10px;border-radius:50%;background:#8a8a8a}
+.estado.on i{background:#4cd27a}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid transparent;border-radius:10px;padding:13px 20px;font:700 1rem var(--sans);text-decoration:none;cursor:pointer;min-height:48px}
+.b-wa{background:#25d366;color:#07290f}
+.b-carta{background:var(--muza);color:var(--tinta)}
+.b-ig{border-color:#fff;color:#fff;background:transparent}
+.btn:hover{filter:brightness(1.07)}
+/* secciones */
+section{padding:56px 0}
+h2{font-family:var(--slab);font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--verde);line-height:1.1}
+.sub{color:var(--gris);margin:8px 0 0;max-width:40em}
+.aviso{margin:20px 0;padding:12px 16px;border-left:5px solid var(--muza);background:#fff;border-radius:0 8px 8px 0;font-size:.93rem;color:#4a463d}
+.tools{display:grid;gap:12px;margin-bottom:22px}
+#q{width:100%;padding:14px 16px;border:2px solid var(--linea);border-radius:10px;font:1rem var(--sans);background:#fff}
+#q:focus{border-color:var(--verde)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;border:2px solid var(--verde);background:transparent;color:var(--verde);border-radius:999px;padding:8px 16px;font:700 .95rem var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--verde);color:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.item{display:flex;gap:14px;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px}
+.foto{flex:none;width:76px;height:76px;border-radius:10px;background:var(--verde2);display:grid;place-items:center;font-size:2rem;overflow:hidden;position:relative}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item h3{font-size:1.05rem;line-height:1.25}
+.item p{font-size:.88rem;color:var(--gris);margin:2px 0 8px}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.item>div{display:flex;flex-direction:column;flex:1;min-width:0}
+.precio{font-weight:700;color:var(--tomate);font-size:1.05rem}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:8px;border:2px solid var(--verde);background:#fff;font:700 1.15rem var(--sans);cursor:pointer;color:var(--verde)}
+.qty .add{width:auto;padding:0 14px;background:var(--verde);color:#fff;font-size:.9rem}
+.qty b{min-width:26px;text-align:center}
+.vacio{padding:28px;text-align:center;color:var(--gris);background:#fff;border:1px dashed var(--linea);border-radius:12px}
+/* contacto */
+.dato{background:var(--verde);color:#fff}
+.dato h2{color:var(--muza)}
+.cols{display:grid;gap:32px;margin-top:24px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.dato dl{display:grid;gap:14px}
+.dato dt{font-weight:700;color:var(--muza)}
+.dato dd{color:#e6eee8}
+.dato dd a{color:#fff}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-bottom:1px solid #3a5e4c}
+td:last-child{text-align:right}
+.nota{font-size:.88rem;color:#b9cbbf;margin-top:10px}
+footer{background:#0b1c15;color:#9bb3a5;text-align:center;padding:22px 4%;font-size:.88rem}
+/* carrito */
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--tomate);color:#fff;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 4%;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+#barra.on{display:flex}
+#barra button{background:#fff;color:var(--tomate);border:0;border-radius:10px;padding:12px 18px;font:700 1rem var(--sans);cursor:pointer}
+#panel{position:fixed;inset:0;z-index:30;background:rgba(10,20,15,.6);display:none;align-items:flex-end;justify-content:center}
+#panel.on{display:flex}
+.hoja{background:var(--papel);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 20px 26px}
+.hoja h3{font-family:var(--slab);font-weight:400;font-size:1.6rem;color:var(--verde)}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin:16px 0}
+textarea,.hoja input{width:100%;padding:11px 12px;border:2px solid var(--linea);border-radius:10px;font:1rem var(--sans);margin-bottom:10px;background:#fff}
+.hoja .btn{width:100%;justify-content:center}
+.link{background:none;border:0;color:var(--gris);text-decoration:underline;cursor:pointer;font:inherit;margin-top:12px;display:block;width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="mantel" aria-hidden="true"></div>
+<header class="hero">
+  <div class="wrap">
+    <span class="donde"><span id="dir"></span></span><span class="estado" id="estado" aria-live="polite"><i></i><span></span></span>
+    <h1 id="nombre"></h1>
+    <p id="bajada"></p>
+    <div class="btns">
+      <a class="btn b-wa" id="heroWa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <a class="btn b-carta" href="#carta">Ver la carta</a>
+      <a class="btn b-ig" id="heroIg" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</header>
+<div class="mantel" aria-hidden="true"></div>
+
+<section id="carta">
+  <div class="wrap">
+    <h2>La carta</h2>
+    <p class="sub">Armá tu pedido, sumá lo que quieras y lo mandás por WhatsApp para confirmar con el local.</p>
+    <p class="aviso" id="aviso"></p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar: muzzarella, fugazzeta, empanadas…" aria-label="Buscar en la carta" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="dato" id="contacto">
+  <div class="wrap">
+    <h2>Dónde y cuándo</h2>
+    <div class="cols">
+      <dl>
+        <div><dt>Dirección</dt><dd id="cDir"></dd></div>
+        <div><dt>Teléfono</dt><dd><a id="cTel"></a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a id="cWa" target="_blank" rel="noopener"></a></dd></div>
+        <div><dt>Instagram</dt><dd><a id="cIg" target="_blank" rel="noopener"></a></dd></div>
+        <div class="btns"><a class="btn b-wa" id="cBtn" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>
+      </dl>
+      <div>
+        <table id="hor" aria-label="Horarios"></table>
+        <p class="nota" id="nota"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><span id="pie"></span></footer>
+
+<div id="barra"><span id="resumen"></span><button type="button" id="abrir">Ver pedido</button></div>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptit">
+  <div class="hoja">
+    <h3 id="ptit">Tu pedido</h3>
+    <div id="lineas"></div>
+    <div class="tot"><span>Total estimado</span><span id="total"></span></div>
+    <input id="nom" placeholder="Tu nombre (opcional)" autocomplete="name">
+    <textarea id="obs" rows="2" placeholder="Aclaraciones: retiro o envío, dirección, sin cebolla…"></textarea>
+    <a class="btn b-wa" id="enviar" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <button class="link" type="button" id="seguir">Seguir mirando la carta</button>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG: editá acá los datos del local y la carta ===== */
+const CONFIG = {
+  nombre: "Pizzería La Revancha",
+  bajada: "Pizzería de barrio en Avellaneda. Al mediodía para el almuerzo y a la noche para la pizza de siempre.",
+  direccion: "Alsina 676, Avellaneda",
+  telefono: "011-4222-7227",
+  telefonoLink: "+541142227227",
+  whatsapp: "5491158055981",
+  whatsappVisible: "11-5805-5981",
+  instagram: "https://www.instagram.com/lrevanchaok?knvt=ajNpdjRhZWU1NW==",
+  instagramUser: "@lrevanchaok",
+  horarios: [
+    { dias: "Lunes a viernes", tramos: "11:00 a 15:00 y 20:00 a 23:00", dow: [1,2,3,4,5], t: [[11,15],[20,23]] },
+    { dias: "Sábados y domingos", tramos: "20:00 a 23:00", dow: [6,0], t: [[20,23]] }
+  ],
+  notaHorarios: "Horarios de fin de semana a confirmar con el local.", // editable
+  avisoCarta: "Los ítems y precios de esta carta son una muestra para la demo. Se reemplazan por la carta oficial del local.",
+  categorias: ["Pizzas","Empanadas","Combos & Extras","Bebidas"],
+  iconos: { "Pizzas":"🍕", "Empanadas":"🥟", "Combos & Extras":"🧀", "Bebidas":"🥤" },
+  /* img: opcional, URL de foto. Si falla o no hay, se muestra el ícono de la categoría */
+  carta: [
+    { id:1, cat:"Pizzas", nombre:"Muzzarella", desc:"Salsa de tomate, muzzarella y aceitunas.", precio:9500, img:"" },
+    { id:2, cat:"Pizzas", nombre:"Fugazzeta", desc:"Cebolla, muzzarella y orégano.", precio:11500, img:"" },
+    { id:3, cat:"Pizzas", nombre:"Fugazzeta rellena", desc:"Doble masa rellena de jamón y muzzarella, cebolla arriba.", precio:14500, img:"" },
+    { id:4, cat:"Pizzas", nombre:"Napolitana", desc:"Muzzarella, rodajas de tomate, ajo y perejil.", precio:11000, img:"" },
+    { id:5, cat:"Pizzas", nombre:"Jamón y morrones", desc:"Muzzarella, jamón cocido y morrones asados.", precio:12000, img:"" },
+    { id:6, cat:"Pizzas", nombre:"Calabresa", desc:"Muzzarella y rodajas de longaniza calabresa.", precio:12500, img:"" },
+    { id:7, cat:"Empanadas", nombre:"Empanada de carne", desc:"Carne cortada a cuchillo, cebolla y huevo.", precio:1800, img:"" },
+    { id:8, cat:"Empanadas", nombre:"Empanada de jamón y queso", desc:"Clásica, bien gratinada.", precio:1800, img:"" },
+    { id:9, cat:"Empanadas", nombre:"Empanada de humita", desc:"Choclo cremoso y salsa blanca.", precio:1800, img:"" },
+    { id:10, cat:"Empanadas", nombre:"Docena de empanadas", desc:"Armala con los gustos que quieras. Aclaralo en el pedido.", precio:20000, img:"" },
+    { id:11, cat:"Combos & Extras", nombre:"Combo Revancha", desc:"1 muzzarella grande + 6 empanadas + gaseosa 1,5 L.", precio:24000, img:"" },
+    { id:12, cat:"Combos & Extras", nombre:"Combo mediodía", desc:"2 porciones + 1 empanada + bebida individual.", precio:8500, img:"" },
+    { id:13, cat:"Combos & Extras", nombre:"Fainá", desc:"Porción de fainá de garbanzos.", precio:1500, img:"" },
+    { id:14, cat:"Combos & Extras", nombre:"Extra queso", desc:"Muzzarella adicional para tu pizza.", precio:2000, img:"" },
+    { id:15, cat:"Bebidas", nombre:"Gaseosa 1,5 L", desc:"Cola, lima-limón o naranja.", precio:3500, img:"" },
+    { id:16, cat:"Bebidas", nombre:"Cerveza 1 L", desc:"Rubia, bien fría.", precio:4500, img:"" },
+    { id:17, cat:"Bebidas", nombre:"Agua mineral 500 cc", desc:"Con o sin gas.", precio:1500, img:"" }
+  ]
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const peso = n => "$" + n.toLocaleString("es-AR");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waUrl = t => `https://wa.me/${CONFIG.whatsapp}` + (t ? `?text=${encodeURIComponent(t)}` : "");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+/* textos y enlaces */
+document.title = `${CONFIG.nombre} · ${CONFIG.direccion}`;
+const partes = CONFIG.nombre.split(" ");
+$("#nombre").innerHTML = `${esc(partes.slice(0,-2).join(" "))}<span>${esc(partes.slice(-2).join(" "))}</span>`;
+$("#bajada").textContent = CONFIG.bajada;
+$("#dir").textContent = CONFIG.direccion;
+$("#heroWa").href = waUrl(`Hola ${CONFIG.nombre}! Quería hacer una consulta.`);
+$("#heroIg").href = CONFIG.instagram;
+$("#aviso").textContent = CONFIG.avisoCarta;
+$("#cDir").textContent = CONFIG.direccion;
+$("#cTel").textContent = CONFIG.telefono; $("#cTel").href = "tel:" + CONFIG.telefonoLink;
+$("#cWa").textContent = CONFIG.whatsappVisible; $("#cWa").href = waUrl();
+$("#cIg").textContent = CONFIG.instagramUser; $("#cIg").href = CONFIG.instagram;
+$("#cBtn").href = waUrl(`Hola ${CONFIG.nombre}! Quería hacer una consulta.`);
+$("#hor").innerHTML = CONFIG.horarios.map(h => `<tr><td>${esc(h.dias)}</td><td>${esc(h.tramos)}</td></tr>`).join("");
+$("#nota").textContent = CONFIG.notaHorarios;
+$("#pie").textContent = `© ${new Date().getFullYear()} ${CONFIG.nombre} · ${CONFIG.direccion}`;
+
+/* abierto ahora (hora de Argentina) */
+function estado(){
+  const f = new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  const g = t => f.find(p => p.type === t).value;
+  const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+  const h = (+g("hour") % 24) + (+g("minute")) / 60;
+  const abierto = CONFIG.horarios.some(x => x.dow.includes(dow) && x.t.some(([a,b]) => h >= a && h < b));
+  const el = $("#estado");
+  el.classList.toggle("on", abierto);
+  el.lastElementChild.textContent = abierto ? "Abierto ahora" : "Cerrado ahora";
+}
+estado(); setInterval(estado, 60000);
+
+/* carta */
+let cat = "Todos", busca = "";
+const cart = {};
+const cats = ["Todos", ...CONFIG.categorias];
+$("#chips").innerHTML = cats.map(c => `<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${c==="Todos"}">${esc(c)}</button>`).join("");
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  cat = b.dataset.c;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  pintar();
+});
+$("#q").addEventListener("input", e => { busca = norm(e.target.value.trim()); pintar(); });
+
+function ctrl(it){
+  const n = cart[it.id] || 0;
+  return n
+    ? `<button type="button" data-a="menos" data-id="${it.id}" aria-label="Quitar uno de ${esc(it.nombre)}">−</button><b>${n}</b><button type="button" data-a="mas" data-id="${it.id}" aria-label="Sumar uno de ${esc(it.nombre)}">+</button>`
+    : `<button type="button" class="add" data-a="mas" data-id="${it.id}">Agregar</button>`;
+}
+function pintar(){
+  const lista = CONFIG.carta.filter(i => (cat === "Todos" || i.cat === cat) && (!busca || norm(i.nombre + " " + i.desc).includes(busca)));
+  $("#grid").innerHTML = lista.length ? lista.map(i => `
+    <article class="item">
+      <div class="foto" aria-hidden="true">${CONFIG.iconos[i.cat] || "🍽️"}${i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+      <div><h3>${esc(i.nombre)}</h3><p>${esc(i.desc)}</p>
+      <div class="pie"><span class="precio">${peso(i.precio)}</span><span class="qty">${ctrl(i)}</span></div></div>
+    </article>`).join("")
+    : `<p class="vacio" style="grid-column:1/-1">No encontramos nada con “${esc($("#q").value)}”. Probá con otra palabra o escribinos por WhatsApp.</p>`;
+}
+$("#grid").addEventListener("click", cambiar);
+$("#lineas").addEventListener("click", cambiar);
+function cambiar(e){
+  const b = e.target.closest("button[data-a]"); if(!b) return;
+  const id = +b.dataset.id;
+  cart[id] = Math.max(0, (cart[id] || 0) + (b.dataset.a === "mas" ? 1 : -1));
+  if(!cart[id]) delete cart[id];
+  pintar(); actualizar();
+}
+
+/* carrito */
+function items(){ return CONFIG.carta.filter(i => cart[i.id]).map(i => ({...i, n: cart[i.id]})); }
+function actualizar(){
+  const l = items(), cant = l.reduce((a,i)=>a+i.n,0), tot = l.reduce((a,i)=>a+i.n*i.precio,0);
+  $("#barra").classList.toggle("on", cant > 0);
+  $("#resumen").textContent = `${cant} ${cant===1?"producto":"productos"} · ${peso(tot)}`;
+  $("#total").textContent = peso(tot);
+  $("#lineas").innerHTML = l.length ? l.map(i => `<div class="lin"><span>${esc(i.nombre)}<br><small>${peso(i.precio)} c/u</small></span><span class="qty"><button type="button" data-a="menos" data-id="${i.id}" aria-label="Quitar uno de ${esc(i.nombre)}">−</button><b>${i.n}</b><button type="button" data-a="mas" data-id="${i.id}" aria-label="Sumar uno de ${esc(i.nombre)}">+</button></span></div>`).join("") : `<p class="vacio">Todavía no agregaste nada.</p>`;
+  if(!l.length) cerrar();
+  armarMensaje();
+}
+function armarMensaje(){
+  const l = items(), tot = l.reduce((a,i)=>a+i.n*i.precio,0), nom = $("#nom").value.trim(), obs = $("#obs").value.trim();
+  let t = `Hola ${CONFIG.nombre}! Quiero hacer este pedido${nom ? " a nombre de " + nom : ""}:\n\n`;
+  t += l.map(i => `• ${i.n} x ${i.nombre} (${peso(i.n*i.precio)})`).join("\n");
+  t += `\n\nTotal estimado: ${peso(tot)}`;
+  if(obs) t += `\nAclaraciones: ${obs}`;
+  t += `\n\n¿Me confirman disponibilidad, precio final y demora? Gracias!`;
+  $("#enviar").href = waUrl(t);
+}
+["#nom","#obs"].forEach(s => $(s).addEventListener("input", armarMensaje));
+const abrir = () => { $("#panel").classList.add("on"); $("#seguir").focus(); };
+const cerrar = () => $("#panel").classList.remove("on");
+$("#abrir").addEventListener("click", abrir);
+$("#seguir").addEventListener("click", cerrar);
+$("#panel").addEventListener("click", e => { if(e.target.id === "panel") cerrar(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") cerrar(); });
+
+pintar(); actualizar();
+</script>
+</body>
+</html>
